@@ -1,0 +1,28 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  sim:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: install iverilog
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends iverilog
+      - name: generate data
+        run: python3 scripts/gen_data.py
+      - name: compile
+        run: |
+          mkdir -p build
+          iverilog -g2012 -o build/sim.vvp rtl/g.v rtl/m.v rtl/s.v rtl/x.v rtl/z.v tb/t.v
+      - name: simulate
+        run: |
+          vvp build/sim.vvp | tee sim.out
+          grep -q "PASS" sim.out
+          grep -q "PIX 13" sim.out

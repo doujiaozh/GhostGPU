@@ -3,24 +3,60 @@
 一个纯 RTL 手搓的极简虚拟 GPU。
 
 ## 架构
+
 - 纯 Verilog 实现，无第三方 GPU 源码。
-- 包含 8x8 矩阵乘法加速（64个并发MAC）与 8x8 三角形光栅化。
+- 包含 8x8 矩阵乘法加速（64 个并发 MAC）与 8x8 三角形光栅化。
 - 显存模型：512x32。
 
 ## 资源占用
+
 - 仿真环境：Icarus Verilog v12
-- 峰值内存：101.8 MB
+- 峰值内存：随宿主环境变化，Win7 PowerShell 2.0 本机实测约 73.8 MB；早期记录为 101.8 MB。
 
 ## 验证结果
+
 矩阵乘法（节选）：
 
-C0 335 452 231 439 348 283 426 322
+    C0 335 452 231 439 348 283 426 322
 
 三角形光栅化（节选）：
 
-.#####..
-..###...
-PIX 13
+    .#####..
+    ..###...
+    PIX 13
 
-## 运行
-执行 run.cmd
+## 本地运行
+
+### Windows
+
+需要 Icarus Verilog v12 的 `iverilog.exe` 和 `vvp.exe`。脚本按以下顺序查找：
+
+1. 环境变量 `IVERILOG_BIN`
+2. `tools\iverilog\bin`
+3. `D:\iverilog\bin`
+4. `PATH` 中的 `iverilog.exe`
+
+执行：
+
+    run.cmd
+
+兼容 Windows 7 自带的 PowerShell 2.0。
+
+### Linux/macOS
+
+安装 `iverilog` 后执行：
+
+    python3 scripts/gen_data.py
+    mkdir -p build
+    iverilog -g2012 -o build/sim.vvp rtl/*.v tb/t.v
+    vvp build/sim.vvp
+
+预期输出包含 `PASS` 和 `PIX 13`。
+
+## CI
+
+GitHub Actions 会在 Ubuntu 上安装 Icarus Verilog，生成测试数据并运行仿真。
+
+## 许可证
+
+Apache-2.0
