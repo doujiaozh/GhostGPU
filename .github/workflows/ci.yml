@@ -26,3 +26,5 @@ jobs:
           vvp build/sim.vvp | tee sim.out
           grep -q "PASS" sim.out
           grep -q "PIX 13" sim.out
+      - name: regression and waveform
+        run: python3 scripts/regress.py --vcd --json build/regression.json

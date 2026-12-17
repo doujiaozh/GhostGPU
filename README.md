@@ -60,3 +60,24 @@ GitHub Actions 会在 Ubuntu 上安装 Icarus Verilog，生成测试数据并运
 ## 许可证
 
 Apache-2.0
+
+
+## 波形与回归
+
+运行回归并导出 VCD 波形：
+
+    regress.cmd --vcd --json build/regression.json
+
+在 Linux/macOS：
+
+    python3 scripts/regress.py --vcd --json build/regression.json
+
+输出：
+
+- 检查 `PASS`、`PIX 13`、矩阵 `C0` 行
+- 生成 `build/wave.vcd`
+- 写入 `build/regression.json`，包含 stdout SHA-256 与波形文件信息
+
+不加 `--vcd` 时只跑回归，不生成波形：
+
+    regress.cmd

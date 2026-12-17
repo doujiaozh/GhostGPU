@@ -87,4 +87,11 @@ end
 $display("PIX %0d",n);
 $finish;
 end
+
+initial begin
+  if ($test$plusargs("vcd")) begin
+    $dumpfile("build/wave.vcd");
+    $dumpvars(0, t);
+  end
+end
 endmodule
