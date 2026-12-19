@@ -1,5 +1,14 @@
 # GhostGPU
 
+![GhostGPU banner](docs/assets/banner.svg)
+
+[![CI](https://github.com/doujiaozh/GhostGPU/actions/workflows/ci.yml/badge.svg)](https://github.com/doujiaozh/GhostGPU/actions/workflows/ci.yml)
+[![License](https://img.shields.io/badge/license-Apache--2.0-green.svg)](LICENSE)
+[![Regression](https://img.shields.io/badge/regression-PASS%20%2F%20PIX%2013-brightgreen.svg)](scripts/regress.py)
+[![VCD](https://img.shields.io/badge/waveform-VCD-blue.svg)](scripts/regress.py)
+
+
+
 一个纯 RTL 手搓的极简虚拟 GPU。
 
 ## 架构
@@ -81,6 +90,19 @@ Apache-2.0
 不加 `--vcd` 时只跑回归，不生成波形：
 
     regress.cmd
+
+
+## 回归与波形证据
+
+![GhostGPU regression proof](docs/assets/ghostgpu-regression.png)
+
+运行回归并生成 VCD：
+
+```cmd
+regress.cmd --vcd --json build\regression.json
+```
+
+预期输出：`PASS`、`PIX 13`，`build\regression.json` 中 `checks` 全为 `true`。
 
 ## Z Universe
 
