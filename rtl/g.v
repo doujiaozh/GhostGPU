@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 module g(input clk,input rst,input hw,input [8:0] ha,input [31:0] hd,output [31:0] hq,input s,input v,output d,output f);
 wire [31:0] q;
 wire [8:0] ga;

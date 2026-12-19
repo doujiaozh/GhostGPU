@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 module s(input clk,input rst,input s,input v,input [31:0] q,output reg [2047:0] a,output reg [2047:0] b,input [2047:0] c,output reg l,input md,output [8:0] ga,output gw,output [31:0] gd,output reg d,output reg f);
 reg [3:0] st;
 reg [6:0] n;

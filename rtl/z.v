@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 module z(input [2:0] x,input [2:0] y,output c);
 wire signed [15:0] a,b,d;
 assign a=10*((2*y+1)-2);
