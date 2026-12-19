@@ -92,6 +92,8 @@ Apache-2.0
     regress.cmd
 
 
+**视频演示**：[B站：纯 Verilog 手搓虚拟 GPU](https://www.bilibili.com/video/BV1htUzzTEZZ/)
+
 ## 回归与波形证据
 
 ![GhostGPU regression proof](docs/assets/ghostgpu-regression.png)
