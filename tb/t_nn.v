@@ -8,6 +8,7 @@ wire d,f;
 reg [31:0] x[0:63];
 reg [31:0] w[0:63];
 integer i,idx;
+integer case_id,expect_id;
 reg [31:0] maxv,val;
 
 g u(.clk(clk),.rst(rst),.hw(hw),.ha(ha),.hd(hd),.hq(hq),.s(s),.v(v),.d(d),.f(f));
@@ -28,8 +29,19 @@ endtask
 initial begin
 clk=0; rst=1; hw=0; s=0; v=0; ha=0; hd=0;
 
-$readmemh("data/nn_x.hex",x);
-$readmemh("data/nn_w.hex",w);
+if (!$value$plusargs("CASE=%d", case_id)) case_id = 5;
+if (!$value$plusargs("EXPECT=%d", expect_id)) expect_id = 5;
+
+if (case_id == 5) begin
+    $readmemh("data/nn_x_5.hex", x);
+end else if (case_id == 2) begin
+    $readmemh("data/nn_x_2.hex", x);
+end else begin
+    $display("NN_FAIL: unknown case %0d", case_id);
+    $finish;
+end
+
+$readmemh("data/nn_w.hex", w);
 
 #32; rst=0;
 
@@ -50,8 +62,9 @@ $display("Y%0d %0d",i,val);
 if(val>maxv) begin maxv=val; idx=i; end
 end
 
-$display("NN_PRED %0d",idx);
-if(idx==5) $display("NN_PASS"); else $display("NN_FAIL");
+$display("NN_CASE %0d", case_id);
+$display("NN_PRED %0d", idx);
+if(idx==expect_id) $display("NN_PASS"); else $display("NN_FAIL");
 $finish;
 end
 endmodule
